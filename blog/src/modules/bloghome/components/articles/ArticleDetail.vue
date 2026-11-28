@@ -90,6 +90,7 @@
 import axios from 'axios'
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useRoute, onBeforeRouteLeave } from 'vue-router'
+import '@fontsource/noto-serif-sc/900.css'  
 
 // 渲染主力
 import MarkdownIt from 'markdown-it'
@@ -545,6 +546,9 @@ function handleMarkdownClick(e: MouseEvent) {
     previewVisible.value = true
   }
 }
+
+md.renderer.rules.table_open = () => '<div class="table-wrapper"><table>'
+md.renderer.rules.table_close = () => '</table></div>'
 </script>
 
 <style>
@@ -865,9 +869,8 @@ main {
 }
 
 .article-title {
-  font-family: 'ShangShouJiangHuShuFa';
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
   font-size: clamp(1.6rem, 2vw + 0.6rem, 2.6rem);
-  font-weight: 400;
   text-align: center;
   margin: 0 0 16px 0;
   color: #1a1a1a;
@@ -880,7 +883,7 @@ main {
 .meta {
   color: #888;
   font-size: 14px;
-  font-family: 'ShangShouJiangHuShuFa', sans-serif;
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
   margin: 0 0 20px 0;
   display: flex;
   gap: 12px;
@@ -942,7 +945,7 @@ main {
 /* 一级标题 */
 .markdown-body :deep(h1) {
   font-family: 'Ma Shan Zheng', cursive, sans-serif;
-  font-weight: normal;
+  font-weight: 400;
   font-size: clamp(1.4rem, 1.8vw + 0.6rem, 2.2rem);
   text-align: center;
   margin: 1.6em 0 0.6em;
@@ -951,7 +954,7 @@ main {
 
 .markdown-body :deep(h2) {
   font-family: 'Smiley Sans', '得意黑', sans-serif;
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(1.4rem, 2.2vw + 0.8rem, 2.2rem);
   margin: 1.8em 0 0.6em;
   line-height: 1.35;
@@ -963,12 +966,12 @@ main {
 
 .markdown-body :deep(h3) {
   font-family: 'Smiley Sans', '得意黑', sans-serif;
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(1.18rem, 1.8vw + 0.5rem, 1.6rem);
   margin: 1.4em 0 0.5em;
   line-height: 1.4;
   letter-spacing: 0.4px;
-  color: #2c3e50;
+  color: #1a1a1a;
 }
 
 .markdown-body :deep(blockquote p) {
@@ -1015,6 +1018,90 @@ main {
   font-size: 0.9em;
   text-indent: 0;
   overflow-wrap: anywhere;
+}
+
+/*  表格横线  */
+.markdown-body :deep(.table-wrapper) {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.markdown-body :deep(.table-wrapper::-webkit-scrollbar) {
+  height: 6px;
+}
+.markdown-body :deep(.table-wrapper::-webkit-scrollbar-thumb) {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.markdown-body :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.92em;
+  line-height: 1.6;
+  text-indent: 0;
+}
+
+.markdown-body :deep(th),
+.markdown-body :deep(td) {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: middle;
+  text-indent: 0;
+  border: none;                                   /* 去掉竖线和外框 */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);    /* 只保留横线 */
+}
+
+.markdown-body :deep(th) {
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);    /* 表头下的线稍深 */
+}
+
+.markdown-body :deep(th:first-child),
+.markdown-body :deep(td:first-child) {
+  padding-left: 4px;
+}
+
+/* 前两列不折行，保持整齐 */
+.markdown-body :deep(td:nth-child(-n + 2)) {
+  white-space: nowrap;
+}
+
+.markdown-body :deep(tbody tr) {
+  transition: background 0.2s ease;
+}
+.markdown-body :deep(tbody tr:hover) {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+/* 表格里的行内代码 */
+.markdown-body :deep(td code),
+.markdown-body :deep(th code) {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Courier New', monospace;
+  background: #e5e7eb;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  letter-spacing: 0;                 /* 不继承正文字距 */
+  text-autospace: no-autospace;      /* 不自动加中英间距 */
+  white-space: nowrap;
+  text-indent: 0;
+}
+
+@media (max-width: 768px) {
+  .markdown-body :deep(table) {
+    min-width: 560px;             
+    font-size: 0.88em;
+  }
+  .markdown-body :deep(th),
+  .markdown-body :deep(td) {
+    padding: 10px 12px;
+  }
 }
 
 /* LaTeX 数学公式排版  */

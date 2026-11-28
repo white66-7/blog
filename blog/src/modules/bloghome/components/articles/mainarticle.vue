@@ -22,6 +22,7 @@ import TarsWidget from '@/modules/bloghome/components/articles/TarsWidget.vue'
 import { preloadImages as cachePreload, isImageLoaded, markImageLoaded } from '@/modules/bloghome/utils/imageCache'
 import { prefetchArticleDetail } from '@/modules/bloghome/utils/prefetch'
 
+import '@fontsource/noto-serif-sc/900.css'  
 import 'animate.css'
 
 const router = useRouter()
@@ -266,7 +267,7 @@ onUnmounted(() => {
 
         <PageHeader v-show="currentPage === 1" :total-count="filteredArticles.length" :articles="allArticles" />
 
-        <!-- 锚点：不管上面海报在不在，永远对准这里跳转 -->
+        <!-- 锚点跳转 -->
         <div class="content-full" ref="contentTopRef">
 
           <div :class="[playSearchAnimation ? 'animate__animated animate__fadeInUp' : '']"
@@ -291,7 +292,7 @@ onUnmounted(() => {
                 <div class="card__info-bar">
                   <div class="card__date">{{ article.date }}</div>
 
-                  <!-- 浏览量展示区域（已替换为全新彩色大眼 SVG） -->
+                  <!-- 浏览量展示 -->
                   <div class="card__views">
                     <svg xmlns="http://www.w3.org/2000/svg" width="1.15em" height="1.15em" viewBox="0 0 64 64" class="view-icon">
                       <path d="M0 0h64v64H0z" fill="none" />
@@ -487,7 +488,7 @@ onUnmounted(() => {
   color: #999;
 }
 
-/* ========= 卡片内容区 ========= */
+/* 卡片内容区  */
 .card.horizontal .card__content,
 .card.reverse-horizontal .card__content {
   flex: 1;

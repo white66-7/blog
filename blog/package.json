@@ -11,6 +11,7 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@fontsource/noto-serif-sc": "^5.3.1",
     "@iktakahiro/markdown-it-katex": "^4.0.1",
     "@upstash/redis": "^1.41.0",
     "animate.css": "^4.1.1",
