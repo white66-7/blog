@@ -16,13 +16,13 @@ import { onActivated, ref, computed, watch, onMounted, nextTick, onDeactivated, 
 import { useRouter, onBeforeRouteLeave } from 'vue-router'
 import { articles as allArticles } from '@/date/articles'
 import Navbar from '@/modules/bloghome/components/load.vue'
-import SearchRecentCard from '@/modules/bloghome/components/articles/search_article.vue'
+import SearchRecentCard, { type SortKey, type SortOrder } from '@/modules/bloghome/components/articles/search_article.vue'
 import PageHeader from '@/modules/bloghome/components/articles/PageHeader.vue'
 import TarsWidget from '@/modules/bloghome/components/articles/TarsWidget.vue'
 import { preloadImages as cachePreload, isImageLoaded, markImageLoaded } from '@/modules/bloghome/utils/imageCache'
 import { prefetchArticleDetail } from '@/modules/bloghome/utils/prefetch'
 
-import '@fontsource/noto-serif-sc/900.css'  
+import '@fontsource/noto-serif-sc/900.css'
 import 'animate.css'
 
 const router = useRouter()
@@ -31,53 +31,68 @@ const articlesContainerRef = ref<HTMLElement | null>(null)
 const contentTopRef = ref<HTMLElement | null>(null)
 const searchKeyword = ref('')
 
+// 排序状态
+const sortKey = ref<SortKey>('time')
+const sortOrder = ref<SortOrder>('desc')
+
 const imageLoaded = ref<Record<number, boolean>>({})
 
-// 分页逻辑 
+// 分页逻辑
 const currentPage = ref(globalSavedPage)
 const pageSize = ref(6)
 const playSearchAnimation = ref(!globalSearchAnimated)
 
-const preloadCovers = (articles: { id: number; cover?: string }[]) => {
-  const withCover = articles.filter(a => a.cover)
-  withCover.forEach(a => {
-    if (isImageLoaded(a.cover!)) imageLoaded.value[a.id] = true
-  })
-  cachePreload(withCover.map(a => a.cover!)).then(() => {
-    withCover.forEach(a => { imageLoaded.value[a.id] = true })
-  })
-}
-
-watch(currentPage, (newPage) => {
-  globalSavedPage = newPage
-})
-
-const scrollToArticles = async () => {
-  await nextTick()
-  if (scrollRef.value && contentTopRef.value) {
-    const targetTop = contentTopRef.value.offsetTop - 80
-    scrollRef.value.scrollTo({ top: targetTop, behavior: 'auto' })
+/* ========= 浏览量（必须声明在 sortedArticles 之前） ========= */
+const getPreloadedViews = (): Record<number, number> => {
+  try {
+    const raw = sessionStorage.getItem('preloaded_views')
+    return raw ? JSON.parse(raw) : {}
+  } catch {
+    return {}
   }
 }
 
-watch(searchKeyword, () => {
-  currentPage.value = 1
-  scrollToArticles()
-})
+const articleViews = ref<Record<number, number | undefined>>(getPreloadedViews())
 
-const onImageLoad = (articleId: number) => {
-  imageLoaded.value[articleId] = true
-  const article = paginatedArticles.value.find(a => a.id === articleId)
-  if (article?.cover) markImageLoaded(article.cover)
+const fetchViewsForArticles = async (articles: { id: number }[]) => {
+  if (!articles || articles.length === 0) return
+
+  const ids = articles.map(a => a.id).join(',')
+  try {
+    const res = await axios.get(`/api/views?ids=${ids}&_t=${Date.now()}`)
+    const remoteViews = res.data.views || {}
+
+    articles.forEach(a => {
+      articleViews.value[a.id] = remoteViews[a.id] ?? remoteViews[String(a.id)] ?? 0
+    })
+  } catch (err) {
+    console.warn('[Views] 获取阅读量失败:', err)
+    articles.forEach(a => {
+      if (articleViews.value[a.id] === undefined) {
+        articleViews.value[a.id] = 0
+      }
+    })
+  }
 }
 
-const sortedArticles = computed(() =>
-  [...allArticles].sort((a, b) => {
-    const timeA = a.date ? new Date(a.date).getTime() : 0
-    const timeB = b.date ? new Date(b.date).getTime() : 0
-    return timeB - timeA
+// 是否已经拉取过全部文章的浏览量（按浏览量排序时需要）
+let allViewsFetched = false
+
+/* ========= 排序 / 过滤 / 分页 ========= */
+const timeOf = (a: { date?: string }) => (a.date ? new Date(a.date).getTime() : 0)
+
+const sortedArticles = computed(() => {
+  const dir = sortOrder.value === 'asc' ? 1 : -1
+  return [...allArticles].sort((a, b) => {
+    const diff =
+      sortKey.value === 'views'
+        ? (articleViews.value[a.id] ?? 0) - (articleViews.value[b.id] ?? 0)
+        : timeOf(a) - timeOf(b)
+    if (diff !== 0) return diff * dir
+    // 并列时按时间新→旧，保证顺序稳定
+    return timeOf(b) - timeOf(a) || b.id - a.id
   })
-)
+})
 
 const filteredArticles = computed(() => {
   const kw = searchKeyword.value.trim().toLowerCase()
@@ -95,9 +110,71 @@ const paginatedArticles = computed(() => {
   return filteredArticles.value.slice(start, start + pageSize.value)
 })
 
+const totalPages = computed(() => Math.ceil(filteredArticles.value.length / pageSize.value) || 1)
+
+/* ========= 封面预加载 ========= */
+const preloadCovers = (articles: { id: number; cover?: string }[]) => {
+  const withCover = articles.filter(a => a.cover)
+  withCover.forEach(a => {
+    if (isImageLoaded(a.cover!)) imageLoaded.value[a.id] = true
+  })
+  cachePreload(withCover.map(a => a.cover!)).then(() => {
+    withCover.forEach(a => { imageLoaded.value[a.id] = true })
+  })
+}
+
+const onImageLoad = (articleId: number) => {
+  imageLoaded.value[articleId] = true
+  const article = paginatedArticles.value.find(a => a.id === articleId)
+  if (article?.cover) markImageLoaded(article.cover)
+}
+
 watch(paginatedArticles, () => preloadCovers(paginatedArticles.value), { immediate: true })
 
-const totalPages = computed(() => Math.ceil(filteredArticles.value.length / pageSize.value) || 1)
+/* ========= 滚动 / 翻页 ========= */
+watch(currentPage, (newPage) => {
+  globalSavedPage = newPage
+})
+
+const scrollToArticles = async () => {
+  await nextTick()
+  if (scrollRef.value && contentTopRef.value) {
+    const targetTop = contentTopRef.value.offsetTop - 80
+    scrollRef.value.scrollTo({ top: targetTop, behavior: 'auto' })
+  }
+}
+
+// 搜索变化
+watch(searchKeyword, async () => {
+  const el = contentTopRef.value
+  const before = el?.getBoundingClientRect().top ?? 0 // 此时 DOM 还没更新
+  currentPage.value = 1
+  await nextTick()
+  if (el && scrollRef.value) {
+    const after = el.getBoundingClientRect().top
+    scrollRef.value.scrollTop += after - before
+  }
+})
+
+// 排序变化
+watch([sortKey, sortOrder], async () => {
+  const el = contentTopRef.value
+  const before = el?.getBoundingClientRect().top ?? 0 // 此时 DOM 还没更新
+  currentPage.value = 1
+  await nextTick()
+  if (el && scrollRef.value) {
+    const after = el.getBoundingClientRect().top
+    scrollRef.value.scrollTop += after - before
+  }
+})
+
+// 切到「浏览量」时，拉取全部文章的浏览量，否则只有当前页有数据，排序不准
+watch(sortKey, (key) => {
+  if (key === 'views' && !allViewsFetched) {
+    allViewsFetched = true
+    fetchViewsForArticles(allArticles)
+  }
+})
 
 const goToPage = (page: number) => {
   currentPage.value = page
@@ -124,7 +201,7 @@ const goToArticle = (id: number) => {
   router.push(`/article/${id}`)
 }
 
-//  滚动动画
+/*  滚动动画  */
 const animatedIds = ref(new Set<number>())
 let observer: IntersectionObserver | null = null
 
@@ -155,7 +232,7 @@ const initCardsObserver = async () => {
   cards.forEach(card => observer!.observe(card))
 }
 
-// TARS 仅在文章可见时出现的观察器
+/*  TARS 仅在文章可见时出现的观察器  */
 const isArticlesVisible = ref(false)
 let tarsObserver: IntersectionObserver | null = null
 
@@ -185,48 +262,18 @@ watch(paginatedArticles, () => {
   initTarsVisibilityObserver()
 }, { immediate: true })
 
-//  浏览量加载体系 
-const getPreloadedViews = (): Record<number, number> => {
-  try {
-    const raw = sessionStorage.getItem('preloaded_views')
-    return raw ? JSON.parse(raw) : {}
-  } catch {
-    return {}
-  }
-}
-
-const articleViews = ref<Record<number, number | undefined>>(getPreloadedViews())
-
-const fetchViewsForArticles = async (articles: typeof paginatedArticles.value) => {
-  if (!articles || articles.length === 0) return
-
-  const ids = articles.map(a => a.id).join(',')
-  try {
-    const res = await axios.get(`/api/views?ids=${ids}&_t=${Date.now()}`)
-    const remoteViews = res.data.views || {}
-
-    articles.forEach(a => {
-      articleViews.value[a.id] = remoteViews[a.id] ?? remoteViews[String(a.id)] ?? 0
-    })
-  } catch (err) {
-    console.warn('[Views] 获取阅读量失败:', err)
-    articles.forEach(a => {
-      if (articleViews.value[a.id] === undefined) {
-        articleViews.value[a.id] = 0
-      }
-    })
-  }
-}
-
+// 翻页时拉取当前页浏览量
 watch(paginatedArticles, (newArticles) => {
+  if (sortKey.value === 'views' && allViewsFetched) return
   fetchViewsForArticles(newArticles)
 }, { immediate: false })
 
+/*  生命周期  */
 onActivated(async () => {
   console.log('✅ MainArticle 从缓存恢复')
   await initCardsObserver()
   await initTarsVisibilityObserver()
-  fetchViewsForArticles(paginatedArticles.value)
+  fetchViewsForArticles(sortKey.value === 'views' ? allArticles : paginatedArticles.value)
 })
 
 onDeactivated(() => {
@@ -272,7 +319,8 @@ onUnmounted(() => {
 
           <div :class="[playSearchAnimation ? 'animate__animated animate__fadeInUp' : '']"
             style="animation-delay: 1.40s">
-            <SearchRecentCard v-model="searchKeyword" class="search-card" />
+            <SearchRecentCard v-model="searchKeyword" v-model:sort-key="sortKey" v-model:sort-order="sortOrder"
+              class="search-card" />
           </div>
 
           <div ref="articlesContainerRef" class="articles-container">
@@ -294,12 +342,15 @@ onUnmounted(() => {
 
                   <!-- 浏览量展示 -->
                   <div class="card__views">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="1.15em" height="1.15em" viewBox="0 0 64 64" class="view-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1.15em" height="1.15em" viewBox="0 0 64 64"
+                      class="view-icon">
                       <path d="M0 0h64v64H0z" fill="none" />
                       <path fill="#231f20" d="M62 32S51.9 52 32 52S2 32 2 32s10.1-20 30-20s30 20 30 20" />
                       <path fill="#fff" d="M57 32s-8.4 16.7-25 16.7S7 32 7 32s8.4-16.7 25-16.7S57 32 57 32" />
-                      <path fill="#42ade2" d="M45.4 32c0 7.5-6 13.5-13.5 13.5s-13.5-6-13.5-13.5s6-13.5 13.5-13.5s13.5 6 13.5 13.5" />
-                      <path fill="#231f20" d="M39.4 32c0 4.1-3.4 7.5-7.5 7.5s-7.5-3.4-7.5-7.5s3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5" />
+                      <path fill="#42ade2"
+                        d="M45.4 32c0 7.5-6 13.5-13.5 13.5s-13.5-6-13.5-13.5s6-13.5 13.5-13.5s13.5 6 13.5 13.5" />
+                      <path fill="#231f20"
+                        d="M39.4 32c0 4.1-3.4 7.5-7.5 7.5s-7.5-3.4-7.5-7.5s3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5" />
                     </svg>
 
                     <span v-if="articleViews[article.id] === undefined" class="skeleton-views-pill"></span>
@@ -340,7 +391,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-/* ========= 全局布局 ========= */
+/*  全局布局  */
 .app-page-wrapper {
   position: relative;
   width: 100%;
@@ -457,8 +508,13 @@ onUnmounted(() => {
 }
 
 @keyframes skeleton-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .card__img-wrapper .card__img {
@@ -561,8 +617,13 @@ onUnmounted(() => {
 }
 
 @keyframes views-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .views-num-text {
@@ -571,15 +632,22 @@ onUnmounted(() => {
 }
 
 @keyframes numFadeIn {
-  from { opacity: 0; transform: translateY(2px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card__excerpt {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-size: 14px;
   font-weight: 550;
-  color: #374151; 
+  color: #374151;
   line-height: 1.5;
   margin-bottom: 12px;
   display: -webkit-box;
@@ -675,7 +743,7 @@ onUnmounted(() => {
 .tars-pop-enter-active,
 .tars-pop-leave-active {
   transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .tars-pop-enter-from,

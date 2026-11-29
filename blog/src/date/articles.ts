@@ -247,7 +247,7 @@ export const articles: Article[] = [
   },
   {
     id: 20,
-    title: 'logseq插件《Graph Inertia》',
+    title: 'logseq插件"Graph Inertia"',
     type: '算法',
     date: '2026-10-15',
     readTime: '10 minutes',
