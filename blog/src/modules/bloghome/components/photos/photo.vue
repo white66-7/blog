@@ -84,6 +84,7 @@ const albumsData = [
       { title: '我的拳头想喝血了', url: '/album/人物/hurt.mp4', cover: '/album/人物/hurt.webp' },
       { title: '战技: 油头遮掩、挡风', url: '/album/人物/map.mp4', cover: '/album/人物/map.webp' },
       { title: '一年的变化', url: '/album/人物/一年.mp4', cover: '/album/人物/一年.webp' },
+      { title: '高斯泼溅', url: '/messages/24/gaosi.mp4', cover: '/album/人物/me.webp' },
     ]
   },
   {

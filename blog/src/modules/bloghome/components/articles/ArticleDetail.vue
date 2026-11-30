@@ -90,7 +90,7 @@
 import axios from 'axios'
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useRoute, onBeforeRouteLeave } from 'vue-router'
-import '@fontsource/noto-serif-sc/900.css'  
+import '@fontsource/noto-serif-sc/900.css'
 
 // 渲染主力
 import MarkdownIt from 'markdown-it'
@@ -140,7 +140,7 @@ md.renderer.rules.math_block = (tokens, idx) => {
 md.renderer.rules.fence = function (tokens, idx) {
   const token = tokens[idx]
   if (!token) return ''
-  
+
   const code = token.content || ''
 
   const rawLang = (token.info || '').trim()
@@ -177,6 +177,27 @@ md.renderer.rules.fence = function (tokens, idx) {
   `
 }
 
+const VIDEO_EXTENSIONS = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i
+const defaultImageRule = md.renderer.rules.image!
+
+md.renderer.rules.image = (tokens, idx, options, env, self) => {
+  const token = tokens[idx]
+  if (!token) return ''
+
+  const src = String(token.attrGet('src') ?? '')
+  if (!VIDEO_EXTENSIONS.test(src)) {
+    return defaultImageRule(tokens, idx, options, env, self)
+  }
+
+  const caption = self.renderInlineAsText(token.children || [], options, env).trim()
+  const safeSrc = md.utils.escapeHtml(src)
+
+  return `<span class="video-card">` +
+    `<video src="${safeSrc}" controls preload="metadata" playsinline></video>` +
+    (caption ? `<span class="video-caption">${md.utils.escapeHtml(caption)}</span>` : '') +
+    `</span>`
+}
+
 async function handleCopy(e: MouseEvent) {
   const target = e.target as HTMLElement
   const btn = target.closest('.copy-btn') as HTMLElement
@@ -189,7 +210,7 @@ async function handleCopy(e: MouseEvent) {
       setTimeout(() => btn.classList.remove('copied'), 2000)
     } catch (err) {
       alert('当前浏览器不支持自动复制')
-    }   
+    }
   }
 }
 
@@ -1005,6 +1026,76 @@ main {
   padding: 12px 16px;
 }
 
+.markdown-body :deep(.video-card) {
+  display: block;
+  margin: 1.8em auto;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 24px;
+  box-shadow: inset 8px 8px 16px #bebebe, inset -8px -8px 16px #ffffff;
+  text-indent: 0;
+  transition: transform 0.3s ease;
+}
+
+.markdown-body :deep(.video-card:hover) {
+  transform: translateY(-3px);
+}
+
+.markdown-body :deep(.video-card video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  margin: 0;
+  background: #000;
+  border-radius: 12px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.markdown-body :deep(.video-caption) {
+  display: block;
+  margin-top: 12px;
+  padding: 0 8px 2px;
+  text-align: center;
+  text-indent: 0;
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  font-size: 0.8em;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  color: #888;
+}
+
+/* 直接写 <video> 标签 */
+.markdown-body :deep(video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.8em auto;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px #ffffff;
+}
+
+/* B 站 / YouTube */
+.markdown-body :deep(iframe) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 1.8em auto;
+  border: none;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px #ffffff;
+}
+
+/* 只含视频的段落不缩进 */
+.markdown-body :deep(p:has(> .video-card:only-child)),
+.markdown-body :deep(p:has(> video:only-child)) {
+  text-indent: 0;
+}
+
 /* 行内代码标签 */
 .markdown-body :deep(p code),
 .markdown-body :deep(li code),
@@ -1031,6 +1122,7 @@ main {
 .markdown-body :deep(.table-wrapper::-webkit-scrollbar) {
   height: 6px;
 }
+
 .markdown-body :deep(.table-wrapper::-webkit-scrollbar-thumb) {
   background: rgba(0, 0, 0, 0.15);
   border-radius: 3px;
@@ -1051,15 +1143,18 @@ main {
   text-align: left;
   vertical-align: middle;
   text-indent: 0;
-  border: none;                                   /* 去掉竖线和外框 */
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);    /* 只保留横线 */
+  border: none;
+  /* 去掉竖线和外框 */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  /* 只保留横线 */
 }
 
 .markdown-body :deep(th) {
   font-weight: 600;
   color: #1a1a1a;
   white-space: nowrap;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);    /* 表头下的线稍深 */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  /* 表头下的线稍深 */
 }
 
 .markdown-body :deep(th:first-child),
@@ -1075,6 +1170,7 @@ main {
 .markdown-body :deep(tbody tr) {
   transition: background 0.2s ease;
 }
+
 .markdown-body :deep(tbody tr:hover) {
   background: rgba(0, 0, 0, 0.025);
 }
@@ -1087,17 +1183,20 @@ main {
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 0.88em;
-  letter-spacing: 0;                 /* 不继承正文字距 */
-  text-autospace: no-autospace;      /* 不自动加中英间距 */
+  letter-spacing: 0;
+  /* 不继承正文字距 */
+  text-autospace: no-autospace;
+  /* 不自动加中英间距 */
   white-space: nowrap;
   text-indent: 0;
 }
 
 @media (max-width: 768px) {
   .markdown-body :deep(table) {
-    min-width: 560px;             
+    min-width: 560px;
     font-size: 0.88em;
   }
+
   .markdown-body :deep(th),
   .markdown-body :deep(td) {
     padding: 10px 12px;
@@ -1365,6 +1464,15 @@ main {
   .content {
     padding: 0 18px 60px;
     border-radius: 0 0 20px 20px;
+  }
+
+  .markdown-body :deep(.video-card) {
+    padding: 6px;
+    border-radius: 16px;
+  }
+
+  .markdown-body :deep(.video-card video) {
+    border-radius: 10px;
   }
 
   .hero-image {

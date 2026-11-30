@@ -33,6 +33,7 @@ import md20 from './md/20.md?raw'
 import md21 from './md/21.md?raw'
 import md22 from './md/22.md?raw'
 import md23 from './md/23.md?raw'
+import md24 from './md/24.md?raw'
 
 
 export const articles: Article[] = [
@@ -288,6 +289,17 @@ export const articles: Article[] = [
     tags: ['后端', 'Golang','Gin'],
     cover: '/messages/23/train.webp',
     content:md23,
+  },
+  {
+    id: 24,
+    title: '照片的第三个维度',
+    type: '杂谈',
+    date: '2026-11-30',
+    readTime: '5 minutes',
+    excerpt: '借助开源的 SHARP,从照片推算出三维结构，生成视差效果的 3D 高斯云场景',
+    tags: ['模型', '高斯泼溅','摄影'],
+    cover: '/messages/24/ascll.webp',
+    content:md24,
   },
   // {
   //   id: 30,

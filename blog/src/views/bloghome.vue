@@ -633,9 +633,6 @@ const albumImages = [
     padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* 宽度继续沿用 --ui-scale，只把高度微调到刚好占满矮屏。
-     这样 1440×900 和 1704×986 下卡片宽度、间距、文章高度基本一致，
-     不会因为窗口高度跨过 920px 就突然“变大”。 */
   .two-columns {
     --col-gap: calc(32px * var(--ui-scale));
     --block-gap: calc(18px * var(--ui-scale));
