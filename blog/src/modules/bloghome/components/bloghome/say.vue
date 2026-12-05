@@ -114,7 +114,7 @@ const saysList = [
   { id: 19, content: '补点计算机网络的知识', date: '2026-10-24 22:58' },
   { id: 20, content: '好冷,气温降到13度了', date: '2026-11-01 21:30' },
   { id: 21, content: '昨天,今天,明天有什么区别呢?', date: '2026-11-11 23:04' },
-  { id: 22, content: '早点睡', date: '2026-11-29 23:34' },
+  { id: 22, content: '尖塔四人A10通关', date: '2026-12-04 23:54' },
 ]
 
 const timelineSays = computed(() => [...saysList].reverse())

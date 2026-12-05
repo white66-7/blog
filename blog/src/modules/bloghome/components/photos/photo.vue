@@ -81,10 +81,10 @@ const albumsData = [
       { title: '聚餐', url: '/album/人物/dinner.webp' },
       // { title: '理完头发后', url: '/album/人物/理头.mp4', cover: '/album/人物/理头.webp' },
       { title: '深度思考', url: '/album/人物/me.mp4', cover: '/album/人物/me.webp' },
-      { title: '我的拳头想喝血了', url: '/album/人物/hurt.mp4', cover: '/album/人物/hurt.webp' },
+      // { title: '我的拳头想喝血了', url: '/album/人物/hurt.mp4', cover: '/album/人物/hurt.webp' },
       { title: '战技: 油头遮掩、挡风', url: '/album/人物/map.mp4', cover: '/album/人物/map.webp' },
       { title: '一年的变化', url: '/album/人物/一年.mp4', cover: '/album/人物/一年.webp' },
-      { title: '高斯泼溅', url: '/messages/24/gaosi.mp4', cover: '/album/人物/me.webp' },
+      { title: '高斯泼溅', url: '/messages/24/gaosi.mp4', cover: '/album/人物/gaosi.webp' },
     ]
   },
   {
@@ -150,8 +150,13 @@ const albumsData = [
       { title: '我的拳头想喝血了', url: '/album/暑假/手.webp' },
       { title: '我说真的', url: '/album/暑假/亲眼.webp' },
       { title: '出奇的好用', url: '/album/暑假/护肤.webp' },
-      { title: '用了一年半跑分依旧坚挺', url: '/album/暑假/love.webp' },
+      { title: '一年半了', url: '/album/暑假/love.webp' },
       { title: '有史以来最复杂的fusion搭建', url: '/album/暑假/复杂fusion.webp' },
+      { title: '电源适配器坏了', url: '/album/暑假/保修.webp' },
+      { title: '8号线', url: '/album/暑假/地铁.webp' },
+      { title: '大学城商圈', url: '/album/暑假/街道口.webp' },
+      { title: '情怀', url: '/album/暑假/手办.webp' },
+      { title: '第一次买水果', url: '/album/暑假/水果.webp' },
     ]
   },
   {
@@ -185,6 +190,9 @@ const albumsData = [
       { title: '童年通关完全', url: '/album/游戏/保卫.webp' },
       { title: '再打个全成就', url: '/album/游戏/全成就.webp' },
       { title: '装备词条:腱鞘炎免疫', url: '/album/游戏/升级.mp4', cover: '/album/游戏/升级.webp' },
+      { title: '会当凌绝顶', url: '/album/游戏/climb.mp4', cover: '/album/游戏/climb.webp' },
+      { title: '美', url: '/album/游戏/cairn.webp' },
+      { title: '又倒下了', url: '/album/游戏/one.webp' },
     ]
   }
 ]
