@@ -22,7 +22,7 @@
     "katex": "^0.19.1",
     "markdown-it": "^15.0.3",
     "mongodb": "^7.10.0",
-    "music-metadata": "^12.7.0",
+    "music-metadata": "^13.0.5",
     "pinia": "^4.1.0",
     "snapsvg-cjs": "^0.0.6",
     "swiper": "^14.5.0",
