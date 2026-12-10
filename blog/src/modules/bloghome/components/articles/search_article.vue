@@ -339,7 +339,6 @@ onBeforeUnmount(() => {
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <polyline points="19 12 12 19 5 12"></polyline>
           </svg>
-          <span class="order-text">{{ sortOrder === 'desc' ? '最新' : '最早' }}</span>
         </button>
       </div>
     </div>
@@ -492,13 +491,6 @@ onBeforeUnmount(() => {
 
 .order-arrow.is-asc {
   transform: rotate(180deg);
-}
-
-.order-text {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #1f2937;
-  letter-spacing: 0.2px;
 }
 
 /* 压缩分割线上下留白 */

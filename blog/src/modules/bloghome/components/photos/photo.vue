@@ -62,6 +62,8 @@ const albumsData = [
       { title: '这谁不怕', url: '/album//动漫/巨人.webp' },
       { title: '来战来战', url: '/album//动漫/来战.webp' },
       { title: '你的人生不会呐喊吗？', url: '/album//动漫/呐喊.mp4', cover: '/album/动漫/呐喊.webp' },
+      { title: 'EVA初号机', url: '/album//动漫/gaoda.webp'},
+      { title: '在想些什么呢？', url: '/album//动漫/床.webp'},
     ]
   },
   {
@@ -193,6 +195,8 @@ const albumsData = [
       { title: '会当凌绝顶', url: '/album/游戏/climb.mp4', cover: '/album/游戏/climb.webp' },
       { title: '美', url: '/album/游戏/cairn.webp' },
       { title: '又倒下了', url: '/album/游戏/one.webp' },
+      { title: '真美的设计', url: '/album/游戏/双影.mp4', cover: '/album/游戏/双影.webp' },
+      { title: '意味着什么呢？', url: '/album/游戏/climb_end.webp' },
     ]
   }
 ]
