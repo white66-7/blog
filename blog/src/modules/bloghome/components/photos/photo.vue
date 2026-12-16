@@ -159,6 +159,9 @@ const albumsData = [
       { title: '大学城商圈', url: '/album/暑假/街道口.webp' },
       { title: '情怀', url: '/album/暑假/手办.webp' },
       { title: '第一次买水果', url: '/album/暑假/水果.webp' },
+      { title: '强制步行', url: '/album/暑假/走路.mp4', cover: '/album/暑假/走路.webp' },
+      { title: '终于到达这里了', url: '/album/暑假/下雪天.mp4', cover: '/album/暑假/下雪天.webp' },
+      { title: '雪人', url: '/album/暑假/雪人.mp4', cover: '/album/暑假/雪人.webp' },
     ]
   },
   {
@@ -197,6 +200,7 @@ const albumsData = [
       { title: '又倒下了', url: '/album/游戏/one.webp' },
       { title: '真美的设计', url: '/album/游戏/双影.mp4', cover: '/album/游戏/双影.webp' },
       { title: '意味着什么呢？', url: '/album/游戏/climb_end.webp' },
+      { title: '精英小队的斩首行动', url: '/album/游戏/斩首.webp' },
     ]
   }
 ]

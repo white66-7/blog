@@ -155,7 +155,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* ================= 全局最外层 ================= */
+/* 全局最外层 */
 .tars-widget-wrapper {
   position: fixed;
   bottom: 24px;

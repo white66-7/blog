@@ -3,6 +3,7 @@
     @pointercancel="onPointerUp" @wheel.prevent="onWheel">
     <!-- 地面柔和漫反射环境光阴影 -->
     <div class="shelf-ground-shadow" aria-hidden="true"></div>
+    <canvas ref="fxCanvas" class="shelf-fireworks" aria-hidden="true"></canvas>
 
     <!-- 3D 弧形舞台 -->
     <div class="shelf-stage">
@@ -121,6 +122,12 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import SpineArt from './spines/SpineArt.vue';
+import { useFireworks } from './useFireworks.js';
+
+const fxCanvas = ref(null);
+const fireworks = useFireworks(fxCanvas, {
+  canSpawn: () => !isDragging.value && !isOpen.value,   // 拖拽 / 翻开时不放
+});
 
 const props = defineProps({
   albums: {
@@ -422,6 +429,7 @@ function warmPhotos() {
 const onResize = () => {
   updateConfig();
   applyLayout();
+  fireworks.resize(); 
 };
 
 watch(() => props.albums, () => {
@@ -435,6 +443,7 @@ onMounted(() => {
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('resize', onResize);
   warmPhotos();
+  fireworks.start();
 });
 
 onUnmounted(() => {
@@ -443,6 +452,7 @@ onUnmounted(() => {
   if (wheelTimer) clearTimeout(wheelTimer);
   window.removeEventListener('keydown', onKeyDown);
   window.removeEventListener('resize', onResize);
+  fireworks.stop();
 });
 
 //  工具函数 
@@ -1110,6 +1120,15 @@ ul {
   outline: 2px solid #0F64B5;
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+.shelf-fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 @media (max-width: 768px) {
