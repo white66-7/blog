@@ -34,6 +34,7 @@ import md21 from './md/21.md?raw'
 import md22 from './md/22.md?raw'
 import md23 from './md/23.md?raw'
 import md24 from './md/24.md?raw'
+import md25 from './md/25.md?raw'
 
 
 export const articles: Article[] = [
@@ -301,6 +302,17 @@ export const articles: Article[] = [
     cover: '/messages/24/ascll.webp',
     content:md24,
   },
+  // {
+  //   id: 25,
+  //   title: '我的技术奇点：数据结构',
+  //   type: '算法',
+  //   date: '2026-12-22',
+  //   readTime: '5 minutes',
+  //   excerpt: '我现在认为判断一个人开发水平最好的方法是—考察其对数据结构的理解',
+  //   tags: ['数据结构', '算法','大学'],
+  //   cover: '/messages/25/1.webp',
+  //   content:md25,
+  // },
   // {
   //   id: 30,
   //   title: '《学了一年CS》',

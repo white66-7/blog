@@ -158,10 +158,13 @@ const albumsData = [
       { title: '8号线', url: '/album/暑假/地铁.webp' },
       { title: '大学城商圈', url: '/album/暑假/街道口.webp' },
       { title: '情怀', url: '/album/暑假/手办.webp' },
-      { title: '第一次买水果', url: '/album/暑假/水果.webp' },
+      { title: '买水果', url: '/album/暑假/水果.webp' },
       { title: '强制步行', url: '/album/暑假/走路.mp4', cover: '/album/暑假/走路.webp' },
       { title: '终于到达这里了', url: '/album/暑假/下雪天.mp4', cover: '/album/暑假/下雪天.webp' },
       { title: '雪人', url: '/album/暑假/雪人.mp4', cover: '/album/暑假/雪人.webp' },
+      { title: '良好的风扇曲线', url: '/album/暑假/曲线.webp' },
+      { title: '冬至吃饺子', url: '/album/暑假/冬至.webp' },
+      { title: '好图', url: '/album/暑假/爱情.webp' },
     ]
   },
   {
@@ -198,9 +201,13 @@ const albumsData = [
       { title: '会当凌绝顶', url: '/album/游戏/climb.mp4', cover: '/album/游戏/climb.webp' },
       { title: '美', url: '/album/游戏/cairn.webp' },
       { title: '又倒下了', url: '/album/游戏/one.webp' },
+      { title: '离火常明', url: '/album/游戏/离火常明.webp' },
       { title: '真美的设计', url: '/album/游戏/双影.mp4', cover: '/album/游戏/双影.webp' },
       { title: '意味着什么呢？', url: '/album/游戏/climb_end.webp' },
       { title: '精英小队的斩首行动', url: '/album/游戏/斩首.webp' },
+      { title: 'Attack!', url: '/album/游戏/attack.mp4', cover: '/album/游戏/attack.webp' },
+      { title: '为了统一', url: '/album/游戏/帝国.webp' },
+      { title: '骑马与播种2', url: '/album/游戏/霸主.webp' },
     ]
   }
 ]
