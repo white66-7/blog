@@ -1,0 +1,480 @@
+/*  Markdown 正文 */
+.markdown-body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.8;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: #000;
+  max-width: 920px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.02em;
+  text-align: left;
+  word-break: normal;
+  overflow-wrap: break-word;
+
+  text-autospace: ideograph-alpha ideograph-numeric;
+  line-break: strict;
+}
+
+/* 一级标题 */
+.markdown-body :deep(h1) {
+  font-family: 'Ma Shan Zheng', cursive, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 1.8vw + 0.6rem, 2.2rem);
+  text-align: center;
+  margin: 1.6em 0 0.6em;
+  line-height: 1.3;
+}
+
+.markdown-body :deep(h2) {
+  font-family: 'Smiley Sans', '得意黑', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.2vw + 0.8rem, 2.2rem);
+  margin: 1.8em 0 0.6em;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+  color: #1a1a1a;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding-bottom: 0.35em;
+}
+
+.markdown-body :deep(h3) {
+  font-family: 'Smiley Sans', '得意黑', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.18rem, 1.8vw + 0.5rem, 1.6rem);
+  margin: 1.4em 0 0.5em;
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+  color: #1a1a1a;
+}
+
+.markdown-body :deep(blockquote p) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.markdown-body :deep(ul),
+.markdown-body :deep(ol) {
+  /* 控制圆点与左侧边缘的距离 */
+  padding-left: 1.5em;
+  margin-bottom: 1.25rem;
+}
+
+.markdown-body :deep(li) {
+  /* 增加列表项之间的间距 */
+  margin-bottom: 0.5em;
+  line-height: 1.8;
+}
+
+.markdown-body :deep(li::marker) {
+  color: #000000;
+}
+
+.markdown-body :deep(blockquote) {
+  border-left: 4px solid #23c483;
+  color: #6b7280;
+  margin: 1.5em 0;
+  background: #f3f4f6;
+  border-radius: 0 12px 12px 0;
+  padding: 12px 16px;
+}
+
+.markdown-body :deep(.video-card) {
+  display: block;
+  margin: 1.8em auto;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 24px;
+  box-shadow: inset 8px 8px 16px #bebebe, inset -8px -8px 16px #ffffff;
+  text-indent: 0;
+  transition: transform 0.3s ease;
+}
+
+.markdown-body :deep(.video-card:hover) {
+  transform: translateY(-3px);
+}
+
+.markdown-body :deep(.video-card video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  margin: 0;
+  background: #000;
+  border-radius: 12px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.markdown-body :deep(.video-caption) {
+  display: block;
+  margin-top: 12px;
+  padding: 0 8px 2px;
+  text-align: center;
+  text-indent: 0;
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  font-size: 0.8em;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  color: #888;
+}
+
+/* 直接写 <video> 标签 */
+.markdown-body :deep(video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.8em auto;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px #ffffff;
+}
+
+/* B 站 / YouTube */
+.markdown-body :deep(iframe) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 1.8em auto;
+  border: none;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px #ffffff;
+}
+
+/* 只含视频的段落不缩进 */
+.markdown-body :deep(p:has(> .video-card:only-child)),
+.markdown-body :deep(p:has(> video:only-child)) {
+  text-indent: 0;
+}
+
+/* 行内代码标签 */
+.markdown-body :deep(p code),
+.markdown-body :deep(li code),
+.markdown-body :deep(h1 code),
+.markdown-body :deep(h2 code),
+.markdown-body :deep(h3 code) {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Courier New', monospace;
+  background: #e5e7eb;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+}
+
+/*  表格横线  */
+.markdown-body :deep(.table-wrapper) {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.markdown-body :deep(.table-wrapper::-webkit-scrollbar) {
+  height: 6px;
+}
+
+.markdown-body :deep(.table-wrapper::-webkit-scrollbar-thumb) {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.markdown-body :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.92em;
+  line-height: 1.6;
+  text-indent: 0;
+}
+
+.markdown-body :deep(th),
+.markdown-body :deep(td) {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: middle;
+  text-indent: 0;
+  border: none;
+  /* 去掉竖线和外框 */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  /* 只保留横线 */
+}
+
+.markdown-body :deep(th) {
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  /* 表头下的线稍深 */
+}
+
+.markdown-body :deep(th:first-child),
+.markdown-body :deep(td:first-child) {
+  padding-left: 4px;
+}
+
+/* 前两列不折行，保持整齐 */
+.markdown-body :deep(td:nth-child(-n + 2)) {
+  white-space: nowrap;
+}
+
+.markdown-body :deep(tbody tr) {
+  transition: background 0.2s ease;
+}
+
+.markdown-body :deep(tbody tr:hover) {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+/* 表格里的行内代码 */
+.markdown-body :deep(td code),
+.markdown-body :deep(th code) {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Courier New', monospace;
+  background: #e5e7eb;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  letter-spacing: 0;
+  /* 不继承正文字距 */
+  text-autospace: no-autospace;
+  /* 不自动加中英间距 */
+  white-space: nowrap;
+  text-indent: 0;
+}
+
+/* LaTeX 数学公式排版  */
+.markdown-body :deep(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 0;
+  margin: 1.2em 0;
+  text-align: center;
+}
+
+.markdown-body :deep(.katex) {
+  font-size: 1.08em;
+  text-rendering: auto;
+}
+
+/* 隐藏可能残留的 MathML 层 */
+.markdown-body :deep(.katex-mathml) {
+  display: none !important;
+}
+
+/* 代码块 */
+.markdown-body :deep(.code-editor) {
+  max-width: 100%;
+  background-color: #1e1e1e;
+  box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 2px;
+  margin: 1.5em 0;
+}
+
+.markdown-body :deep(.code-editor .header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 12px;
+}
+
+.markdown-body :deep(.code-editor .title) {
+  font-family: Lato, 'Open Sans', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1.57px;
+  color: rgb(212, 212, 212);
+}
+
+.markdown-body :deep(.code-editor .copy-btn) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #8b92a5;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 20px;
+}
+
+.markdown-body :deep(.code-editor .copy-btn:hover) {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.markdown-body :deep(.code-editor .copy-btn.copied svg) {
+  color: #23c483;
+}
+
+.markdown-body :deep(.code-editor .copy-btn .copy-tips) {
+  position: absolute;
+  right: 36px;
+  font-size: 12px;
+  font-family: sans-serif;
+  color: #23c483;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.markdown-body :deep(.code-editor .copy-btn.copied .copy-tips) {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.markdown-body :deep(.code-editor .editor-content pre) {
+  background: transparent !important;
+  margin: 0;
+  padding: 10px 14px;
+  /* 固定窗口：超过这个高度后在框内滚动，想改大小就改这里 */
+  max-height: min(360px, 50vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Courier New', monospace !important;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #d4d4d4;
+}
+
+.markdown-body :deep(.code-editor .editor-content pre code.hljs) {
+  background: transparent !important;
+  padding: 0;
+  /* 横向滚动交给外层 pre，否则横向滚动条会被藏在代码最底部 */
+  overflow: visible;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* 段落首行缩进两字符 */
+.markdown-body :deep(p) {
+  text-indent: 2em;
+}
+
+/* 【改】段落、列表、引用两端对齐：中文按字均摊间距，右侧边缘整齐 */
+.markdown-body :deep(p),
+.markdown-body :deep(li),
+.markdown-body :deep(blockquote p) {
+  text-align: justify;
+  text-justify: inter-character;
+  /* 避免最后一行只剩一两个字 */
+  text-wrap: pretty;
+}
+
+/* 列表、引用、表格里的段落不缩进，避免排版错位 */
+.markdown-body :deep(li p),
+.markdown-body :deep(blockquote p),
+.markdown-body :deep(td p),
+.markdown-body :deep(th p) {
+  text-indent: 0;
+}
+
+/* 纯图片段落不缩进，避免图片容器出现多余缩进 */
+.markdown-body :deep(p:has(> img:only-child)) {
+  text-indent: 0;
+}
+
+/*  深蓝+水平向右箭头  */
+.markdown-body :deep(a) {
+  position: relative;
+  /* 【改】inline-flex → inline；nowrap → normal，长链接可正常折行 */
+  display: inline;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0 1px;
+  margin: 0 2px;
+  cursor: pointer;
+  vertical-align: baseline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-indent: 0;
+  /* 【改】折行后每一段都保留完整的渐变与内边距 */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  background: linear-gradient(110deg,
+      #1d4ed8 0%,
+      #1d4ed8 35%,
+      #93c5fd 50%,
+      #1d4ed8 65%,
+      #1d4ed8 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 4s linear infinite;
+
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.markdown-body :deep(a)::after {
+  content: '';
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  /* 【改】代替原来 inline-flex 的 gap: 3px */
+  margin-left: 3px;
+  background-color: #1d4ed8;
+
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / contain;
+
+  transform: translateY(1px);
+
+  transition: transform 0.25s ease-in-out, background-color 0.2s ease;
+}
+
+.markdown-body :deep(a):hover::after {
+  background-color: #2563eb;
+  transform: translateY(1px) translateX(4px);
+}
+
+.markdown-body :deep(a):active {
+  transform: scale(0.96);
+}
+
+@keyframes textShine {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .markdown-body {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .markdown-body :deep(table) {
+    min-width: 560px;
+    font-size: 0.88em;
+  }
+
+  .markdown-body :deep(th),
+  .markdown-body :deep(td) {
+    padding: 10px 12px;
+  }
+
+  .markdown-body :deep(.video-card) {
+    padding: 6px;
+    border-radius: 16px;
+  }
+
+  .markdown-body :deep(.video-card video) {
+    border-radius: 10px;
+  }
+}
