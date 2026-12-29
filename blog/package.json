@@ -21,7 +21,7 @@
     "highlight.js": "^11.13.0",
     "katex": "^0.19.1",
     "markdown-it": "^15.1.1",
-    "mongodb": "^7.10.1",
+    "mongodb": "^8.0.0",
     "music-metadata": "^13.6.2",
     "pinia": "^4.1.1",
     "snapsvg-cjs": "^0.0.6",
