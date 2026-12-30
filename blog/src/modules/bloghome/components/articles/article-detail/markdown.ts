@@ -102,6 +102,8 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
 md.renderer.rules.table_open = () => '<div class="table-wrapper"><table>'
 md.renderer.rules.table_close = () => '</table></div>'
 
+const PUNCT_LINK_RE = /<a\b([^>]*)>((?:(?!<\/a>)[\s\S])*?[》）」』】〉”’](?:\s|<\/(?!a>)\w+>)*)<\/a>/g
+
 export function renderMarkdown(content: string): string {
-  return md.render(addSpacing(content))
+  return md.render(addSpacing(content)).replace(PUNCT_LINK_RE, '<a data-end-punct$1>$2</a>')
 }

@@ -285,6 +285,11 @@ function handleTocClick(index: number) {
   transform: translateX(4px);
 }
 
+.toc__item--h4 .toc__text {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
 .toc__item:hover .toc__text {
   color: #111827;
 }

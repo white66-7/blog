@@ -28,7 +28,7 @@ export function useHeadings(contentRef: Ref<HTMLElement | null>, renderedContent
     if (!newVal) return
     await nextTick()
     if (!contentRef.value) return
-    const els = contentRef.value.querySelectorAll('.markdown-body h1, .markdown-body h2, .markdown-body h3')
+    const els = contentRef.value.querySelectorAll('.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4')
     headingElements = Array.from(els) as HTMLElement[]
     headings.value = headingElements.map(el => ({
       text: el.textContent || '',

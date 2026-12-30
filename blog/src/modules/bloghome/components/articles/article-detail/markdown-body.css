@@ -23,7 +23,7 @@
   font-weight: 400;
   font-size: clamp(1.4rem, 1.8vw + 0.6rem, 2.2rem);
   text-align: center;
-  margin: 1.6em 0 0.6em;
+  margin: 1.2em 0 0.6em;
   line-height: 1.3;
 }
 
@@ -31,7 +31,7 @@
   font-family: 'Smiley Sans', '得意黑', sans-serif;
   font-weight: 400;
   font-size: clamp(1.4rem, 2.2vw + 0.8rem, 2.2rem);
-  margin: 1.8em 0 0.6em;
+  margin: 1.2em 0 0.6em;
   line-height: 1.35;
   letter-spacing: 0.5px;
   color: #1a1a1a;
@@ -43,7 +43,7 @@
   font-family: 'Smiley Sans', '得意黑', sans-serif;
   font-weight: 400;
   font-size: clamp(1.18rem, 1.8vw + 0.5rem, 1.6rem);
-  margin: 1.4em 0 0.5em;
+  margin: 1.2em 0 0.5em;
   line-height: 1.4;
   letter-spacing: 0.4px;
   color: #1a1a1a;
@@ -359,6 +359,8 @@
 /* 段落首行缩进两字符 */
 .markdown-body :deep(p) {
   text-indent: 2em;
+  /* 段间距：想更松或更紧改这里 */
+  margin: 0 0 0.9em;
 }
 
 /* 【改】段落、列表、引用两端对齐：中文按字均摊间距，右侧边缘整齐 */
@@ -377,6 +379,7 @@
 .markdown-body :deep(td p),
 .markdown-body :deep(th p) {
   text-indent: 0;
+  margin: 0;
 }
 
 /* 纯图片段落不缩进，避免图片容器出现多余缩进 */
@@ -420,27 +423,47 @@
 .markdown-body :deep(a)::after {
   content: '';
   display: inline-block;
-  width: 0.85em;
-  height: 0.85em;
-  /* 【改】代替原来 inline-flex 的 gap: 3px */
-  margin-left: 3px;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 1px;
+  /* 贴到文字右上角 */
+  vertical-align: super;
   background-color: #1d4ed8;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") no-repeat center / contain;
+  transition: background-color 0.2s ease;
+}
 
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / contain;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / contain;
-
-  transform: translateY(1px);
-
-  transition: transform 0.25s ease-in-out, background-color 0.2s ease;
+.markdown-body :deep(a[data-end-punct])::after {
+  /* 抵消全角标点右侧的空白，数值越大越贴近 */
+  margin-left: -0.35em;
 }
 
 .markdown-body :deep(a):hover::after {
   background-color: #2563eb;
-  transform: translateY(1px) translateX(4px);
+  animation: arrowFly 0.45s ease;
 }
 
 .markdown-body :deep(a):active {
   transform: scale(0.96);
+}
+
+/* 箭头从右上飞出，再从左下飞回 */
+@keyframes arrowFly {
+  45% {
+    transform: translate(6px, -6px);
+    opacity: 0;
+  }
+
+  46% {
+    transform: translate(-6px, 6px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
 }
 
 @keyframes textShine {
