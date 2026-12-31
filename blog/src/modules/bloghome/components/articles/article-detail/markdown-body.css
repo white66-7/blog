@@ -448,6 +448,35 @@
   transform: scale(0.96);
 }
 
+
+/* 引出列表的段落，和列表贴近一些 */
+.markdown-body :deep(p:has(+ ul)),
+.markdown-body :deep(p:has(+ ol)) {
+  margin-bottom: 0.3em;
+}
+
+/* 列表整体右移，圆点大致对齐段落首行 */
+.markdown-body :deep(ul),
+.markdown-body :deep(ol) {
+  margin-top: 0;
+  padding-left: 3em;
+}
+
+/* 嵌套列表保持原来的缩进 */
+.markdown-body :deep(li ul),
+.markdown-body :deep(li ol) {
+  padding-left: 1.5em;
+}
+
+/* 手机屏幕窄，少缩进一点 */
+@media (max-width: 768px) {
+  .markdown-body :deep(.markdown-body > ul),
+  .markdown-body :deep(> ul),
+  .markdown-body :deep(> ol) {
+    padding-left: 2em;
+  }
+}
+
 /* 箭头从右上飞出，再从左下飞回 */
 @keyframes arrowFly {
   45% {
